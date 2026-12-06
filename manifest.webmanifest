@@ -1,0 +1,15 @@
+{
+  "name": "Βάρδιες Κουζίνας",
+  "short_name": "Βάρδιες",
+  "description": "Μηνιαίο πρόγραμμα βαρδιών κουζίνας με εξαγωγή σε Excel",
+  "lang": "el",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1c1d21",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
