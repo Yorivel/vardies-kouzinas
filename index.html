@@ -143,7 +143,7 @@ function greekHolidays(y){
 // ctx: {N, sats:[dayIdx of Saturdays with Sunday in month], holidays:[dayIdx], offTarget, morningTarget,
 //       leftover (cook idx), maxStreak, requests:[[code|-1]*N]*3, prevTail:[{last:code|-1, streak:int}]*3, histHol:[3]}
 function evaluate(G, ctx, detail){
-  const {N, offTarget, morningTarget, leftover, maxStreak, requests, prevTail, sats, holidays, histHol, midDays} = ctx;
+  const {N, offTarget, morningTarget, leftover, maxStreak, requests, prevTail, sats, holidays, histHol, midDays} = ctx; const maxN = ctx.maxNights||[];
   let cost=0; const st=[];
   const hw=[0,0,0]; const nights=[0,0,0];
   for(let c=0;c<3;c++){
@@ -171,12 +171,13 @@ function evaluate(G, ctx, detail){
     cost+=14*blocks+70*singles+3*sw;
     cost+=10*Math.abs(mid-midDays/3);
     for(const h of holidays) if(g[h]!==3) hw[c]++;
+    if(maxN[c]!=null && nig>maxN[c]) cost+=1000*(nig-maxN[c]);
     nights[c]=nig;
     if(detail) st.push({off,mor,nig,mid,blocks,singles,wk,restV,streakV,reqV});
   }
   // night balance among non-leftover cooks
-  const others=[0,1,2].filter(i=>i!==leftover);
-  cost+=6*Math.abs(nights[others[0]]-nights[others[1]]);
+  const others=[0,1,2].filter(i=>i!==leftover&&maxN[i]==null);
+  if(others.length===2) cost+=6*Math.abs(nights[others[0]]-nights[others[1]]);
   // holiday fairness
   const tot=hw.map((x,i)=>x+(histHol[i]||0)); const mean=(tot[0]+tot[1]+tot[2])/3;
   for(let c=0;c<3;c++) cost+=30*(tot[c]-mean)*(tot[c]-mean);
@@ -223,7 +224,7 @@ function buildCtx(y,m,opts){ // m 1..12
   return {N,sats,holidays,offTarget,morningTarget:opts.morningTarget??12,leftover:opts.leftover??0,maxStreak:opts.maxStreak??6,
     requests:opts.requests||[0,1,2].map(()=>Array(N).fill(-1)),
     prevTail:opts.prevTail||[0,1,2].map(()=>({last:-1,streak:0})),
-    histHol:opts.histHol||[0,0,0], midDays:N-Math.min(N,3*offTarget)};
+    histHol:opts.histHol||[0,0,0], maxNights:opts.maxNights||[null,null,null], midDays:N-Math.min(N,3*offTarget)};
 }
 
 
@@ -291,6 +292,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mk=(y,m)=>`${y}-${String(m).padStart(2,'0')}`;
 const dim=(y,m)=>new Date(y,m,0).getDate();
+const maxN=()=>S.settings.maxNights||[null,6,null];
 const msg=t=>{$('msg').textContent=t;};
 const setSync=t=>{$('sync').textContent=t;};
 
@@ -305,7 +307,7 @@ function histHol(){const h=[0,0,0],ck=mk(Y,M);for(const k of Object.keys(S.month
 function ctx(rq){const st=S.settings,N=dim(Y,M),sats=[];for(let d=0;d<N-1;d++)if(new Date(Y,M-1,d+1).getDay()===6)sats.push(d);
   const off=Math.max(0,+st.offTarget||0);
   return{N,sats,holidays:Object.keys(holMap(Y,M)).map(Number),offTarget:off,morningTarget:+st.morningTarget||0,leftover:+st.leftover,
-    maxStreak:+st.maxStreak||6,requests:rq||cur(true).req,prevTail:prevTail(),histHol:histHol(),midDays:N-Math.min(N,3*off)};}
+    maxStreak:+st.maxStreak||6,maxNights:maxN(),requests:rq||cur(true).req,prevTail:prevTail(),histHol:histHol(),midDays:N-Math.min(N,3*off)};}
 
 function validate(G,c){const W=[],nm=S.settings.names,N=c.N,fd=d=>`${d+1}/${M}`;
   for(let d=0;d<N;d++){const col=[G[0][d],G[1][d],G[2][d]],m=col.filter(v=>v===0).length,n=col.filter(v=>v===1).length;
@@ -318,6 +320,7 @@ function validate(G,c){const W=[],nm=S.settings.names,N=c.N,fd=d=>`${d+1}/${M}`;
       if(v===3){off++;st=0;}else{st++;if(st>maxS){maxS=st;end=d;}if(v===0)mor++;
         if(prev===1&&v===0)W.push(['err',`${n}: απόγευμα ${d?fd(d-1):'προηγ. μήνα'} → πρωί ${fd(d)} (κάτω από 11 ώρες ξεκούραση)`]);}
       prev=v;}
+    {const lim=maxN()[c2],ng=g.filter(v=>v===1).length;if(lim!=null&&ng>lim)W.push(['err',`${n}: ${ng} απογεύματα (όριο ${lim})`]);}
     if(off!==c.offTarget)W.push(['err',`${n}: ${off} ρεπό (πρέπει ${c.offTarget})`]);
     if(!c.sats.some(s=>g[s]===3&&g[s+1]===3))W.push(['err',`${n}: κανένα ρεπό Σάββατο+Κυριακή`]);
     if(maxS>c.maxStreak)W.push(['err',`${n}: ${maxS} συνεχόμενες μέρες δουλειά (ως ${fd(end)})`]);
@@ -360,6 +363,7 @@ function renderSet(){const st=S.settings,nm=st.names,hh=histHol();
   $('setbox').innerHTML=`<div class="fs">
   <h2 style="margin:0">Μάγειρες</h2>
   <div class="row3">${nm.map((n,i)=>`<label>Μάγειρας ${i+1}<input data-k="name" data-i="${i}" value="${esc(n)}"></label>`).join('')}</div>
+  <div class="row3">${nm.map((n,i)=>`<label>Μέγ. απογεύματα ${esc(n)}<input type="number" inputmode="numeric" min="0" max="31" placeholder="χωρίς όριο" data-k="maxN" data-i="${i}" value="${maxN()[i]??''}"></label>`).join('')}</div>
   <label>Ποιος παίρνει τα πρωινά που περισσεύουν (και περισσότερα απογεύματα)<select data-k="leftover">${nm.map((n,i)=>`<option value="${i}"${+st.leftover===i?' selected':''}>${esc(n)}</option>`).join('')}</select></label>
   <h2 style="margin:10px 0 0">Κανόνες</h2>
   <div class="row3"><label>Πρωινά για τους άλλους δύο<input type="number" inputmode="numeric" min="0" max="15" data-k="morningTarget" value="${+st.morningTarget}"></label>
@@ -447,7 +451,7 @@ $('clrReq').onclick=()=>{const mo=cur(true);snap();mo.req=[0,1,2].map(()=>Array(
 $('setbox').addEventListener('change',e=>{const t=e.target;
   if(t.id==='bki'&&t.files[0]){t.files[0].text().then(x=>{const o=JSON.parse(x);if(!o||o.v!==1||!o.months||!o.settings)throw 0;S=o;persist();undo=[];renderSet();msg('');setSync('Τα δεδομένα επανήλθαν από το αντίγραφο');}).catch(()=>setSync('Το αρχείο δεν είναι έγκυρο αντίγραφο'));return;}
   const k=t.dataset.k;if(!k)return;const st=S.settings;
-  if(k==='name')st.names[+t.dataset.i]=t.value.trim()||st.names[+t.dataset.i];else if(k==='eves')st.eves=t.checked;else st[k]=+t.value;persist();});
+  if(k==='name')st.names[+t.dataset.i]=t.value.trim()||st.names[+t.dataset.i];else if(k==='eves')st.eves=t.checked;else if(k==='maxN'){st.maxNights=maxN().slice();st.maxNights[+t.dataset.i]=t.value===''?null:Math.max(0,+t.value);}else st[k]=+t.value;persist();});
 $('setbox').addEventListener('click',e=>{const st=S.settings;
   if(e.target.id==='bkx'){const d=new Date();dlFile(`vardies-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`,new Blob([JSON.stringify(S)],{type:'application/json'}));return;}
   if(e.target.id==='hadd'){const d=$('hd').value,n=$('hn').value.trim();if(!d){$('hd').focus();return;}st.extraHol.push([d,n||'Αργία']);persist();renderSet();}
