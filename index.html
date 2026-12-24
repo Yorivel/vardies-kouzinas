@@ -12,7 +12,7 @@
    COLOUR and TYPE: white with a charcoal band and tomato accent; sun yellow, dusk blue, apricot, grey for shifts; Commissioner
    LAYOUT: title band with month and tabs, grid first, then totals and rule check */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#141518);--ink:light-dark(#1c1d21,#ecebe8);--mute:light-dark(#696b73,#9c9ea5);--line:light-dark(#e6e4e0,#2c2e34);--card:light-dark(#f6f5f2,#1d1f24);--band:#1c1d21;--acc:#e2492f;
---m:light-dark(#ffe08a,#5e4a0e);--mi:light-dark(#4f3c00,#ffe7a3);--n:light-dark(#c6d5fb,#253a72);--ni:light-dark(#1a2c62,#d6e2ff);--d:light-dark(#fbd2b8,#693619);--di:light-dark(#62280a,#ffdcc6);--o:light-dark(#ecebe8,#2a2c31);--oi:light-dark(#6b6d75,#a8aab0)}
+--m:light-dark(#ffe08a,#5e4a0e);--mi:light-dark(#4f3c00,#ffe7a3);--n:light-dark(#c6d5fb,#253a72);--ni:light-dark(#1a2c62,#d6e2ff);--d:light-dark(#fbd2b8,#693619);--di:light-dark(#62280a,#ffdcc6);--o:light-dark(#ecebe8,#2a2c31);--oi:light-dark(#6b6d75,#a8aab0);--q:light-dark(#ddd3f8,#3b2f6b);--qi:light-dark(#3a2477,#e4dcff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Commissioner,system-ui,sans-serif;overflow-x:clip}
@@ -58,7 +58,7 @@ h1{font-size:clamp(28px,6vw,38px);line-height:1.05;margin:0;font-weight:800;text
 .we .dt{color:var(--acc)}
 .hn{grid-column:1/-1;font-size:13px;font-weight:600;color:var(--acc);margin-bottom:-2px}
 .ch{min-height:44px;border-radius:10px;border:0;font-weight:600;font-size:15px;cursor:pointer;padding:4px 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.k0{background:var(--m);color:var(--mi)}.k1{background:var(--n);color:var(--ni)}.k2{background:var(--d);color:var(--di)}.k3{background:var(--o);color:var(--oi)}
+.k0{background:var(--m);color:var(--mi)}.k1{background:var(--n);color:var(--ni)}.k2{background:var(--d);color:var(--di)}.k3{background:var(--o);color:var(--oi)}.k4{background:var(--q);color:var(--qi)}
 .k-1{background:none;border:1px dashed var(--line);color:var(--mute)}
 .ch.rq{box-shadow:inset 0 0 0 2px var(--acc)}
 .empty{padding:40px 18px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--mute)}
@@ -92,7 +92,7 @@ body.hasbar{padding-bottom:150px}
 <section id="v-sched">
 <div class="acts"><button class="btn pri" id="gen">Δημιουργία προγράμματος</button><button class="btn" id="keep" hidden>Ξαναφτιάξε τα υπόλοιπα, κράτα τις αλλαγές μου</button><button class="btn" id="xls">Εξαγωγή Excel</button></div>
 <p class="msg" id="msg" role="status"></p>
-<div class="leg"><span class="k0">Πρωί</span><span class="k1">Απόγευμα</span><span class="k2">Ενδιάμεση</span><span class="k3">Ρεπό</span><span style="box-shadow:inset 0 0 0 2px var(--acc)">Αίτημα</span><span class="k3" style="text-decoration:underline 2px;text-underline-offset:4px">Δική σου αλλαγή</span></div>
+<div class="leg"><span class="k0">Πρωί</span><span class="k1">Απόγευμα</span><span class="k2">Ενδιάμεση</span><span class="k3">Ρεπό</span><span class="k4">Αίτημα</span><span style="box-shadow:inset 0 0 0 2px var(--acc)">Ζητήθηκε</span><span class="k3" style="text-decoration:underline 2px;text-underline-offset:4px">Δική σου αλλαγή</span></div>
 <div class="tools" id="tools1"></div>
 <details class="swap" id="swapd"><summary>Ανταλλαγή βαρδιών μεταξύ μαγείρων</summary><div class="sw" id="swapbox"></div></details>
 <div id="grid"></div>
@@ -100,7 +100,7 @@ body.hasbar{padding-bottom:150px}
 <h2>Έλεγχος κανόνων</h2><ul id="warn"></ul>
 </section>
 <section id="v-req" hidden>
-<p class="hint">Πάτα ένα κελί για να ορίσεις αίτημα (Ρεπό, Πρωί, Απόγευμα ή Ενδιάμεση). Η δημιουργία προγράμματος τα τηρεί.</p>
+<p class="hint">Πάτα ένα κελί για να ορίσεις αίτημα (Πρωί, Απόγευμα, Ενδιάμεση, Ρεπό ή Αίτημα). Αίτημα σημαίνει ότι λείπει εκείνη τη μέρα χωρίς να χάνει ρεπό. Η δημιουργία προγράμματος τα τηρεί.</p>
 <div class="tools" id="tools2"></div>
 <div id="rgrid"></div>
 <div class="acts"><button class="btn" id="clrReq">Καθαρισμός αιτημάτων μήνα</button></div>
@@ -164,6 +164,7 @@ function evaluate(G, ctx, detail){
     for(let d=0;d<N;d++){
       const v=g[d];
       if(rq[d]>=0 && rq[d]!==v){cost+=1000;reqV++;}
+      if(v===4){streak=0;prev=v;continue;}
       if(v===3){
         off++; if(d===0||g[d-1]!==3){blocks++; if(d>0&&d<N-1&&g[d+1]!==3) singles++;}
         streak=0;
@@ -171,7 +172,7 @@ function evaluate(G, ctx, detail){
         streak++; if(streak>maxStreak){cost+=300;streakV++;}
         if(v===0)mor++; else if(v===1)nig++; else mid++;
         if(prev===1 && v===0){cost+=1000;restV++;}
-        if(prev>=0 && prev!==3 && prev!==v) sw += (prev===2||v===2)?1:2;
+        if(prev>=0 && prev<3 && prev!==v) sw += (prev===2||v===2)?1:2;
       }
       prev=v;
     }
@@ -181,7 +182,7 @@ function evaluate(G, ctx, detail){
     if(c!==leftover) cost+=60*Math.abs(mor-morningTarget);
     cost+=14*blocks+70*singles+3*sw;
     cost+=10*Math.abs(mid-midDays/3);
-    for(const h of holidays) if(g[h]!==3) hw[c]++;
+    for(const h of holidays) if(g[h]<3) hw[c]++;
     if(maxN[c]!=null && nig>maxN[c]) cost+=1000*(nig-maxN[c]);
     nights[c]=nig;
     if(detail) st.push({off,mor,nig,mid,blocks,singles,wk,restV,streakV,reqV});
@@ -192,7 +193,7 @@ function evaluate(G, ctx, detail){
   // holiday fairness
   const tot=hw.map((x,i)=>x+(histHol[i]||0)); const mean=(tot[0]+tot[1]+tot[2])/3;
   for(let c=0;c<3;c++) cost+=30*(tot[c]-mean)*(tot[c]-mean);
-  for(const h of holidays){ if(G[0][h]!==3&&G[1][h]!==3&&G[2][h]!==3) cost+=900; }
+  for(const h of holidays){ if(G[0][h]<3&&G[1][h]<3&&G[2][h]<3) cost+=900; }
   return detail?{cost,st,hw}:cost;
 }
 
@@ -204,7 +205,7 @@ function solveOnce(ctx, iters, rng){
   for(let d=0;d<N;d++) perm[d]=Math.floor(rng()*6);
   const idx=[...Array(N).keys()].sort(()=>rng()-0.5); for(let i=0;i<K;i++) off[idx[i]]=1;
   const G=[new Int8Array(N),new Int8Array(N),new Int8Array(N)];
-  const setDay=(d)=>{const p=PERMS[perm[d]];for(let c=0;c<3;c++){const r=p[c];G[c][d]=r===2?(off[d]?3:2):r;}};
+  const ab=ctx.requests;const setDay=(d)=>{const p=PERMS[perm[d]];for(let c=0;c<3;c++){const r=p[c];G[c][d]=r===2?(ab[c][d]===4?4:off[d]?3:2):r;}};
   for(let d=0;d<N;d++) setDay(d);
   let cur=evaluate(G,ctx), best=cur, bestG=G.map(a=>a.slice());
   const T0=40, T1=0.05;
@@ -242,12 +243,12 @@ function buildCtx(y,m,opts){ // m 1..12
 async function buildXlsx(ExcelJS,o){
   const MN=['Ιανουάριος','Φεβρουάριος','Μάρτιος','Απρίλιος','Μάιος','Ιούνιος','Ιούλιος','Αύγουστος','Σεπτέμβριος','Οκτώβριος','Νοέμβριος','Δεκέμβριος'];
   const WF=['Κυριακή','Δευτέρα','Τρίτη','Τετάρτη','Πέμπτη','Παρασκευή','Σάββατο'],WS=['Κυρ','Δευ','Τρι','Τετ','Πεμ','Παρ','Σαβ'];
-  const L=['Πρωί','Απόγευμα','Ενδιάμεση','Ρεπό'],LS=['Π','Α','Ε','Ρ'];
-  const FILL=['FFFFE08A','FFC6D5FB','FFFBD2B8','FFECEBE8'],INK=['FF4F3C00','FF1A2C62','FF62280A','FF6B6D75'];
+  const L=['Πρωί','Απόγευμα','Ενδιάμεση','Ρεπό','Αίτημα'],LS=['Π','Α','Ε','Ρ','Αι'];
+  const FILL=['FFFFE08A','FFC6D5FB','FFFBD2B8','FFECEBE8','FFDDD3F8'],INK=['FF4F3C00','FF1A2C62','FF62280A','FF6B6D75','FF3A2477'];
   const {Y,M,names,grid,hm}=o,N=grid[0].length,P=names.length,sala=o.team==='sala',NC=P+3,TEAM=sala?'σάλας':'κουζίνας';
-  const CODES=sala?[0,1,3]:[0,1,2,3];
+  const CODES=sala?[0,1,3,4]:[0,1,2,3,4];
   const TIMES=sala?'Πρωί 07:00–15:00   ·   Απόγευμα 15:00–23:00':'Πρωί 06:30–14:30   ·   Απόγευμα 14:00–22:00   ·   Ενδιάμεση 09:00–17:00';
-  const LEG=sala?'Π = Πρωί 07:00–15:00   Α = Απόγευμα 15:00–23:00   Ρ = Ρεπό':'Π = Πρωί 06:30–14:30   Α = Απόγευμα 14:00–22:00   Ε = Ενδιάμεση 09:00–17:00   Ρ = Ρεπό';
+  const LEG=sala?'Π = Πρωί 07:00–15:00   Α = Απόγευμα 15:00–23:00   Ρ = Ρεπό   Αι = Αίτημα':'Π = Πρωί 06:30–14:30   Α = Απόγευμα 14:00–22:00   Ε = Ενδιάμεση 09:00–17:00   Ρ = Ρεπό   Αι = Αίτημα';
   const col=i=>String.fromCharCode(65+i);
   const fill=c=>({type:'pattern',pattern:'solid',fgColor:{argb:c}});
   const bd={style:'thin',color:{argb:'FFD9D7D2'}},border={top:bd,left:bd,bottom:bd,right:bd};
@@ -271,7 +272,7 @@ async function buildXlsx(ExcelJS,o){
   const rng=col=>`${col}5:${col}${4+N}`;
   [...CODES,-1].forEach((k,ri)=>{const lab=k<0?'Εργάσιμες':L[k];const r=ws.getRow(s+1+ri);r.getCell(1).value=lab;r.getCell(1).font={bold:k<0};
     names.forEach((_,i)=>{const cl=col(2+i),c=r.getCell(3+i);
-      c.value=k>=0?{formula:`COUNTIF(${rng(cl)},"${lab}")`,result:grid[i].filter(v=>v===k).length}:{formula:`${N}-COUNTIF(${rng(cl)},"Ρεπό")`,result:N-grid[i].filter(v=>v===3).length};
+      c.value=k>=0?{formula:`COUNTIF(${rng(cl)},"${lab}")`,result:grid[i].filter(v=>v===k).length}:{formula:`${N}-COUNTIF(${rng(cl)},"Ρεπό")-COUNTIF(${rng(cl)},"Αίτημα")`,result:N-grid[i].filter(v=>v>=3).length};
       c.alignment={horizontal:'center'};c.border=border;if(k>=0)c.fill=fill(FILL[k]);});
     r.getCell(1).border=border;r.getCell(2).border=border;});
   // horizontal sheet for the kitchen wall
@@ -296,7 +297,7 @@ const KEY='kitchen-shifts-v1';
 const MONTHS=['Ιανουάριος','Φεβρουάριος','Μάρτιος','Απρίλιος','Μάιος','Ιούνιος','Ιούλιος','Αύγουστος','Σεπτέμβριος','Οκτώβριος','Νοέμβριος','Δεκέμβριος'];
 const WD=['Κυρ','Δευ','Τρι','Τετ','Πεμ','Παρ','Σαβ'];
 const WDF=['Κυριακή','Δευτέρα','Τρίτη','Τετάρτη','Πέμπτη','Παρασκευή','Σάββατο'];
-const LBL=['Πρωί','Απόγευμα','Ενδιάμεση','Ρεπό'];
+const LBL=['Πρωί','Απόγευμα','Ενδιάμεση','Ρεπό','Αίτημα'],LBS=['Πρωί','Απόγευμα','Ενδιάμεση','Ρεπό','Αίτημα'];
 const SH=['Π','Α','Ε','Ρ'];
 const def=()=>({v:1,settings:{names:['Γιώργος','Ζωή','Μαρία'],leftover:0,morningTarget:12,offTarget:8,maxStreak:6,extraHol:[]},months:{}});
 let S=def();
@@ -316,9 +317,9 @@ function holMap(y,m){const pre=mk(y,m)+'-',o={};const ev=S.settings.eves===false
 function cur(create){const k=mk(Y,M);if(!S.months[k]&&create){S.months[k]={grid:null,req:[0,1,2].map(()=>Array(dim(Y,M)).fill(-1))};}return S.months[k];}
 function prevTail(){let py=Y,pm=M-1;if(!pm){pm=12;py--;}const p=S.months[mk(py,pm)];
   if(!p||!p.grid)return[0,1,2].map(()=>({last:-1,streak:0}));const N=p.grid[0].length;
-  return p.grid.map(g=>{let s=0;for(let d=N-1;d>=0&&g[d]!==3;d--)s++;return{last:g[N-1],streak:s};});}
+  return p.grid.map(g=>{let s=0;for(let d=N-1;d>=0&&g[d]<3;d--)s++;return{last:g[N-1],streak:s};});}
 function histHol(){const h=[0,0,0],ck=mk(Y,M);for(const k of Object.keys(S.months)){if(k>=ck)continue;const mo=S.months[k];if(!mo.grid)continue;
-  const [y,m]=k.split('-').map(Number);for(const d of Object.keys(holMap(y,m)))for(let c=0;c<3;c++)if(mo.grid[c][d]!==3)h[c]++;}return h;}
+  const [y,m]=k.split('-').map(Number);for(const d of Object.keys(holMap(y,m)))for(let c=0;c<3;c++)if(mo.grid[c][d]<3)h[c]++;}return h;}
 function ctx(rq){const st=S.settings,N=dim(Y,M),sats=[];for(let d=0;d<N-1;d++)if(new Date(Y,M-1,d+1).getDay()===6)sats.push(d);
   const off=Math.max(0,+st.offTarget||0);
   return{N,sats,holidays:Object.keys(holMap(Y,M)).map(Number),offTarget:off,morningTarget:+st.morningTarget||0,leftover:+st.leftover,
@@ -328,11 +329,11 @@ function validate(G,c){const W=[],nm=S.settings.names,N=c.N,fd=d=>`${d+1}/${M}`;
   for(let d=0;d<N;d++){const col=[G[0][d],G[1][d],G[2][d]],m=col.filter(v=>v===0).length,n=col.filter(v=>v===1).length;
     if(m!==1)W.push(['err',`${fd(d)}: ${m?'δύο πρωινά':'λείπει το πρωί'}`]);
     if(n!==1)W.push(['err',`${fd(d)}: ${n?'δύο απογεύματα':'λείπει το απόγευμα'}`]);}
-  const hm=holMap(Y,M);for(const h of c.holidays)if(G.every(g=>g[h]!==3))W.push(['err',`${fd(h)} (${hm[h]}): κανείς δεν έχει ρεπό στην αργία`]);
+  const hm=holMap(Y,M);for(const h of c.holidays)if(G.every(g=>g[h]<3))W.push(['err',`${fd(h)} (${hm[h]}): κανείς δεν έχει ρεπό στην αργία`]);
   for(let c2=0;c2<3;c2++){const g=G[c2],n=nm[c2];let off=0,mor=0,st=c.prevTail[c2].streak,prev=c.prevTail[c2].last,maxS=0,end=-1;
     for(let d=0;d<N;d++){const v=g[d];
       if(c.requests[c2][d]>=0&&c.requests[c2][d]!==v)W.push(['err',`${n}: το αίτημα ${fd(d)} (${LBL[c.requests[c2][d]]}) δεν τηρήθηκε`]);
-      if(v===3){off++;st=0;}else{st++;if(st>maxS){maxS=st;end=d;}if(v===0)mor++;
+      if(v===4){st=0;}else if(v===3){off++;st=0;}else{st++;if(st>maxS){maxS=st;end=d;}if(v===0)mor++;
         if(prev===1&&v===0)W.push(['err',`${n}: απόγευμα ${d?fd(d-1):'προηγ. μήνα'} → πρωί ${fd(d)} (κάτω από 11 ώρες ξεκούραση)`]);}
       prev=v;}
     {const lim=maxN()[c2],ng=g.filter(v=>v===1).length;if(lim!=null&&ng>lim)W.push(['err',`${n}: ${ng} απογεύματα (όριο ${lim})`]);}
@@ -349,7 +350,7 @@ function gridHTML(mode){const mo=cur(true),N=dim(Y,M),hm=holMap(Y,M),nm=S.settin
     h+=`<div class="g${wd===0||wd===6?' we':''}">${hm[d]?`<span class="hn">${esc(hm[d])}</span>`:''}<button class="dt rb" data-row="${d}"><b>${d+1}</b>${WD[wd]}</button>`;
     for(let c=0;c<3;c++){const v=mode==='s'?mo.grid[c][d]:mo.req[c][d],rq=mode==='s'&&mo.req[c][d]>=0;
       const cl=(rq?' rq':'')+(lk&&lk[c][d]>=0?' lk':'')+(sel.has(c+':'+d)?' sel':'');
-      h+=`<button class="ch k${v}${cl}" data-c="${c}" data-d="${d}" aria-label="${esc(nm[c])} ${d+1}/${M}: ${v<0?'χωρίς αίτημα':LBL[v]}">${v<0?'—':LBL[v]}</button>`;}
+      h+=`<button class="ch k${v}${cl}" data-c="${c}" data-d="${d}" aria-label="${esc(nm[c])} ${d+1}/${M}: ${v<0?'χωρίς αίτημα':LBL[v]}">${v<0?'—':LBS[v]}</button>`;}
     h+='</div>';}
   return h;}
 function renderSched(){const mo=cur(true),has=!!mo.grid;
@@ -359,10 +360,10 @@ function renderSched(){const mo=cur(true),has=!!mo.grid;
   if(!has){$('grid').innerHTML=`<div class="empty">Δεν υπάρχει ακόμα πρόγραμμα για ${MONTHS[M-1]} ${Y}.<br>Βάλε πρώτα τυχόν αιτήματα και πάτα «Δημιουργία προγράμματος».</div>`;$('sum').innerHTML='';$('warn').innerHTML='';return;}
   $('grid').innerHTML=gridHTML('s');
   const c=ctx(),nm=S.settings.names,hh=histHol(),G=mo.grid;
-  let t='<table><thead><tr><th>Μάγειρας</th><th>Πρωί</th><th>Απόγ.</th><th>Ενδιάμ.</th><th>Ρεπό</th><th>Ρεπό Σ/Κ</th><th>Αργίες δουλειά</th></tr></thead><tbody>';
-  for(let i=0;i<3;i++){const n=[0,0,0,0];G[i].forEach(v=>n[v]++);const wk=c.sats.some(s=>G[i][s]===3&&G[i][s+1]===3);
-    const hw=c.holidays.filter(d=>G[i][d]!==3).length;
-    t+=`<tr><td>${esc(nm[i])}</td><td>${n[0]}</td><td>${n[1]}</td><td>${n[2]}</td><td>${n[3]}</td><td>${wk?'Ναι':'Όχι'}</td><td>${hw}${c.holidays.length?` / ${c.holidays.length}`:''} <span style="color:var(--mute)">(σύνολο ${hh[i]+hw})</span></td></tr>`;}
+  let t='<table><thead><tr><th>Μάγειρας</th><th>Πρωί</th><th>Απόγ.</th><th>Ενδιάμ.</th><th>Ρεπό</th><th>Αίτημα</th><th>Ρεπό Σ/Κ</th><th>Αργίες δουλειά</th></tr></thead><tbody>';
+  for(let i=0;i<3;i++){const n=[0,0,0,0,0];G[i].forEach(v=>n[v]++);const wk=c.sats.some(s=>G[i][s]===3&&G[i][s+1]===3);
+    const hw=c.holidays.filter(d=>G[i][d]<3).length;
+    t+=`<tr><td>${esc(nm[i])}</td><td>${n[0]}</td><td>${n[1]}</td><td>${n[2]}</td><td>${n[3]}</td><td>${n[4]}</td><td>${wk?'Ναι':'Όχι'}</td><td>${hw}${c.holidays.length?` / ${c.holidays.length}`:''} <span style="color:var(--mute)">(σύνολο ${hh[i]+hw})</span></td></tr>`;}
   $('sum').innerHTML=t+'</tbody></table>';
   const W=validate(G,c);
   $('warn').innerHTML=W.length?W.map(([l,x])=>`<li class="${l}">${esc(x)}</li>`).join(''):'<li class="ok">Όλοι οι κανόνες τηρούνται.</li>';}
@@ -371,7 +372,7 @@ function toolsHTML(){return `<button class="btn sm${selMode?' on':''}" data-act=
 function swapHTML(){const nm=S.settings.names,N=dim(Y,M),o=(sel0)=>nm.map((n,i)=>`<option value="${i}"${i===sel0?' selected':''}>${esc(n)}</option>`).join('');
   return `<label>Μάγειρας<select id="swa">${o(0)}</select></label><label>με<select id="swb">${o(1)}</select></label><label>Από<input id="swf" type="number" inputmode="numeric" min="1" max="${N}" value="1"></label><label>Έως<input id="swt" type="number" inputmode="numeric" min="1" max="${N}" value="${N}"></label><button class="btn" id="swgo">Ανταλλαγή</button>`;}
 function renderBar(){const b=$('bar');const on=selMode&&(tab==='req'||(tab==='sched'&&cur()&&cur().grid));b.hidden=!on;document.body.classList.toggle('hasbar',on);if(!on)return;
-  const opts=tab==='req'?[-1,0,1,2,3]:[0,1,2,3];
+  const opts=tab==='req'?[-1,0,1,2,3,4]:[0,1,2,3,4];
   b.innerHTML=`<b>${sel.size?sel.size+' επιλεγμένα · όρισε σε:':'Διάλεξε κελιά'}</b>${opts.map(v=>`<button class="ch k${v}" data-set="${v}"${sel.size?'':' disabled'}>${v<0?'Κανένα':LBL[v]}</button>`).join('')}<button class="x2" data-act="clearsel">Καθαρισμός</button>`;}
 function renderSet(){const st=S.settings,nm=st.names,hh=histHol();
   const ex=[...st.extraHol].sort((a,b)=>a[0]<b[0]?-1:1);
@@ -419,6 +420,7 @@ function renderRules(){const st=S.settings,nm=st.names,lo=+st.leftover,oth=[0,1,
   <ul class="hol">${hm.map(([d,n])=>`<li>${+d.slice(8)}/${+d.slice(5,7)} · ${e(n)}</li>`).join('')}</ul>
   <h3>Αιτήματα και αλλαγές</h3><ul>
   <li>Τα αιτήματα από την καρτέλα Αιτήματα τηρούνται στη δημιουργία προγράμματος</li>
+  <li>Αίτημα: μέρα που κάποιος ζήτησε να λείπει. Δεν μετράει στα ρεπό και δεν είναι μέρα δουλειάς</li>
   <li>Αν δύο αιτήματα συγκρούονται ή σπάνε κάποιον κανόνα, φαίνονται στον έλεγχο κανόνων</li>
   <li>Οι χειροκίνητες αλλαγές κρατιούνται με το «Ξαναφτιάξε τα υπόλοιπα»</li></ul>
   <p class="note">Οι κανόνες αλλάζουν από τις Ρυθμίσεις.</p>`;}
@@ -470,8 +472,8 @@ function gridClick(e){const t=e.target,mo=cur(true),sm=tab==='sched';if(sm&&!mo.
     else if(b.dataset.row!=null)keys=[0,1,2].map(c=>c+':'+b.dataset.row);else keys=[b.dataset.c+':'+b.dataset.d];
     const all=keys.every(k=>sel.has(k));keys.forEach(k=>all?sel.delete(k):sel.add(k));rer();return;}
   const b=t.closest('.ch');if(!b)return;const c=+b.dataset.c,d=+b.dataset.d;snap();
-  if(sm){mo.grid[c][d]=(mo.grid[c][d]+1)%4;lockOf(mo)[c][d]=mo.grid[c][d];}
-  else{const v=mo.req[c][d];mo.req[c][d]=v===3?-1:v+1;const offs=[0,1,2].filter(i=>mo.req[i][d]===3).length;
+  if(sm){mo.grid[c][d]=(mo.grid[c][d]+1)%5;lockOf(mo)[c][d]=mo.grid[c][d];}
+  else{const v=mo.req[c][d];mo.req[c][d]=v===4?-1:v+1;const offs=[0,1,2].filter(i=>mo.req[i][d]===3).length;
     msg(offs>1?`Προσοχή: στις ${d+1}/${M} ζητάνε ρεπό ${offs} μάγειρες, χωράει μόνο ένας.`:'');}
   persist();rer();}
 $('grid').addEventListener('click',gridClick);$('rgrid').addEventListener('click',gridClick);
